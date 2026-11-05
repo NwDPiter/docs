@@ -4,9 +4,9 @@
 
 - O comando executado foi:
     
-    ```bash
-    sudo kubeadm init --config=kubeadm-config.yaml --upload-certs
-    ```
+```bash
+sudo kubeadm init --config=kubeadm-config.yaml --upload-certs
+```
     
 - O sistema detectou problemas nos **pré-checks (preflight)**:
     - **Portas ocupadas**: 10259 (kube-scheduler), 10257 (kube-controller-manager) e 10250 (kubelet) já estão em uso.

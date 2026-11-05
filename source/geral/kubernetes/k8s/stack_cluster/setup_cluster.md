@@ -76,6 +76,8 @@ EOF
 :::
 ::::
 
+valide em {doc}`testando...<./explicacoes/kubevip>`
+
 ### **2.2 Validar configuração**
 
 ```bash
