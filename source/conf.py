@@ -15,7 +15,6 @@ author = ''
 
 extensions = [
     "myst_parser",
-    "sphinx_book_theme",
     "sphinx_design",
     "sphinx_copybutton",
 ]
@@ -29,6 +28,17 @@ language = 'pt_BR'
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = 'sphinx_book_theme'
+
+html_theme_options = {
+    "repository_url": "https://github.com/nwdpiter/docs",
+    "repository_branch": "main",
+    "path_to_docs": "source",   
+    "use_repository_button": True,
+    "use_edit_page_button": True,
+    "use_source_button": True,
+    "use_issues_button": True
+}
+
 # html_theme_options = {
 #     # Altera a profundidade máxima do menu lateral para aceitar mais subníveis
 #     "navigation_depth": 2,
@@ -37,7 +47,7 @@ html_theme = 'sphinx_book_theme'
 #     "show_nav_level": 2, 
 # }
 
-html_static_path = ['_static']
+html_static_path = ['geral/imgs']
 
 myst_enable_extensions = [
     "tasklist",

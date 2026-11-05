@@ -5,9 +5,9 @@ Bem-vindo ao meu caderno de notas centralizado.
 
 ```{toctree}
 :maxdepth: 2
-:caption: "🐳 Kubernets"
+:caption: "🐳 Kubernetes"
 :hidden:
-geral/kubernets/index
+geral/kubernetes/index
 ```
 
 ```{toctree}
@@ -31,4 +31,3 @@ geral/tools_via_lan/index
 
 geral/configs/index
 ```
-
