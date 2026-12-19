@@ -68,13 +68,15 @@ kubectl get nodes -owide
 
 Caso precise consultar a versão: [Install and Set Up kubectl on Linux | Kubernetes](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/)
 
+> Caso use outra versão, não esqueça de alterar nos comandos abaixo.
+
 ```bash
 curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
 sudo apt update && sudo apt-cache madison kubectl kubeadm kubelet
 sudo apt install -y kubelet kubeadm kubectl
 
-# OU VERSÂO DEFINIDA
+# OU VERSÃO DEFINIDA
 # Veja com: "sudo apt-cache madison kubectl kubeadm kubelet"
 # sudo apt install -y kubelet=1.35.4-1.1 kubeadm=1.35.4-1.1 kubectl=1.35.4-1.1
 
@@ -99,4 +101,4 @@ sudo kubeadm init phase preflight
 
 Resposta esperada:
 
-![Prefligth-k8s](/geral/imgs/k8s-preflight.png)
+![Preflight-k8s](/geral/imgs/k8s-preflight.png)

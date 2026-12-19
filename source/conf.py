@@ -17,6 +17,7 @@ extensions = [
     "myst_parser",
     "sphinx_design",
     "sphinx_copybutton",
+    "sphinxcontrib.mermaid",
 ]
 
 templates_path = ['_templates']
@@ -39,15 +40,9 @@ html_theme_options = {
     "use_issues_button": True
 }
 
-# html_theme_options = {
-#     # Altera a profundidade máxima do menu lateral para aceitar mais subníveis
-#     "navigation_depth": 2,
-    
-#     # Opcional: Garante que os níveis fiquem expandidos e visíveis por padrão
-#     "show_nav_level": 2, 
-# }
-
-html_static_path = ['geral/imgs']
+html_static_path = ['geral/imgs',
+                    'geral/imgs/firefox-sidebery',
+                   ]
 
 myst_enable_extensions = [
     "tasklist",
