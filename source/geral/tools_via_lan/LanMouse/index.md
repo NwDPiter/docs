@@ -69,13 +69,13 @@ sudo ss -tulnp | grep lan-mouse
 
 5. Configuração via interface
 
--   5.1. Máquina Emissora (Pop!_OS)
+-   5.1. Máquina emissora (Pop!_OS)
 
-Abra a interface do Lan-mouse e clique em "+ Add" e adicione o ip da máquina alvo e seleciona em qual posição a tela do outro pc vai ficar, após adicionar e ativar a opção de conexão, vá para a próxima config
+Abra a interface do Lan Mouse, clique em **"+ Add"**, adicione o IP da máquina alvo e selecione em qual posição a tela dela ficará. Após adicionar e ativar a conexão, prossiga para a próxima configuração.
 
--   5.2. Máquina Receptora (Ubuntu/popos)
+-   5.2. Máquina receptora (Ubuntu/Pop!_OS)
 
-Ná máquina distino deixe o lan-mouse aberto e volte para o popos mova o mouser para a borda da tela e espere aparecer na tela do ubuntu um pedido de autorização, quando aparecer de um nome, autorize e pronto. Deve funcinar.
+Na máquina de destino, mantenha o Lan Mouse aberto e volte para o Pop!_OS. Mova o cursor para a borda da tela e aguarde aparecer na tela do Ubuntu um pedido de autorização. Quando aparecer o nome da máquina, autorize a conexão.
 
 6. Automação e Persistência via Systemd (Serviço de Usuário)
 
@@ -116,19 +116,14 @@ systemctl --user status lan-mouse.service
 
 7. Troubleshooting e Diagnóstico Rápido
 
-- **Erro `emulation is disabled on target device`:** O arquivo `config.toml` do receptor está com `enable_emulation = false`.     
-    
-- **Erro `no active client at this position`:** O array `ips` na chave `[[clients]]` da máquina emissora está vazio ou desconectado.      
-    
+- **Erro `emulation is disabled on target device`:** O arquivo `config.toml` do receptor está com `enable_emulation = false`.
+
+- **Erro `no active client at this position`:** O array `ips` na chave `[[clients]]` da máquina emissora está vazio ou desconectado.
+
 - **Erro de D-Bus / Backend no Wayland:** Executar no receptor indicando o backend suportado:
-    
-      
+
     - GNOME/Wayland: `lan-mouse --emulation-backend libei`
-        
-          
-        
+
     - Sessão X11: `lan-mouse --emulation-backend x11`
-        
-          
-        
+
     - Acesso Kernel direto: `lan-mouse --emulation-backend uinput` (requer grupo `input` no usuário).

@@ -10,7 +10,7 @@ cat <<EOF > kubeadm-config.yaml
 apiVersion: kubeadm.k8s.io/v1beta4
 kind: InitConfiguration
 localAPIEndpoint:
-advertiseAddress: 192.168.1.107 # IP do master que inicial o cluster
+advertiseAddress: 192.168.1.107 # IP do master que inicia o cluster
 bindPort: 6443
 ---
 apiVersion: kubeadm.k8s.io/v1beta4
