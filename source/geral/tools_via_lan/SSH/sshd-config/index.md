@@ -26,7 +26,7 @@ flowchart LR
     end
 
     subgraph RESOURCES["Recursos Permitidos"]
-        DIR["/var/lib/containers/obatala<br/>(Acesso restrito a arquivos)"]
+        DIR["/srv/sftp/arquivos-demo<br/>(Acesso restrito a arquivos)"]
         NET["Rede Interna / Túneis TCP<br/>(Sem acesso ao shell local)"]
     end
 
@@ -44,7 +44,7 @@ Configuração aplicada:
 Match User teste2
     ForceCommand internal-sftp
     PasswordAuthentication yes
-    ChrootDirectory /var/lib/containers/obatala
+    ChrootDirectory /srv/sftp/arquivos-demo
     PermitTunnel no
     AllowAgentForwarding no
     AllowTcpForwarding no
@@ -58,7 +58,7 @@ Match User teste2
 | `Match User teste2` | `teste2` | Inicia o bloco condicional. Todas as regras abaixo se aplicam **exclusivamente** ao usuário `teste2`. |
 | `ForceCommand internal-sftp` | `internal-sftp` | Ignora qualquer comando enviado pelo cliente ou shell definido no `/etc/passwd`, forçando a execução do subsistema SFTP embutido no próprio processo `sshd`. Necessário para funcionar com `ChrootDirectory` sem precisar copiar binários (`/bin/sh`, `/usr/lib/sftp-server`) para dentro da jaula. |
 | `PasswordAuthentication yes` | `yes` | Habilita autenticação por senha especificamente para este usuário, mesmo que a autenticação por senha esteja desabilitada globalmente no servidor (`PasswordAuthentication no`). |
-| `ChrootDirectory` | `/var/lib/containers/obatala` | Isola o sistema de arquivos do usuário. Para o `teste2`, o diretório `/var/lib/containers/obatala` passa a ser a raiz (`/`) do sistema, impedindo a navegação para diretórios superiores (`/etc`, `/var`, `/home`). |
+| `ChrootDirectory` | `/srv/sftp/arquivos-demo` | Isola o sistema de arquivos do usuário. Para o `teste2`, o diretório `/srv/sftp/arquivos-demo` passa a ser a raiz (`/`) do sistema, impedindo a navegação para diretórios superiores (`/etc`, `/var`, `/home`). |
 | `PermitTunnel no` | `no` | Bloqueia a criação de interfaces de rede virtuais `tun`/`tap` (VPN sobre SSH). |
 | `AllowAgentForwarding no` | `no` | Impede o encaminhamento de chaves do `ssh-agent` através desta sessão. |
 | `AllowTcpForwarding no` | `no` | Bloqueia completamente túneis de portas (`-L`, `-R`, `-D`) e saltos (`-J`), impedindo que o usuário use o servidor como ponte de rede. |
@@ -68,15 +68,15 @@ Match User teste2
 
 O daemon OpenSSH recusa a conexão (`fatal: bad ownership or modes for chroot directory`) caso a hierarquia do diretório `Chroot` não siga estritamente estas regras:
 
-1. O diretório alvo (`/var/lib/containers/obatala`) e **todos** os diretórios acima dele (`/var`, `/var/lib`, `/var/lib/containers`) devem pertencer ao usuário `root:root`.
+1. O diretório alvo (`/srv/sftp/arquivos-demo`) e **todos** os diretórios acima dele (`/srv`, `/srv/sftp`) devem pertencer ao usuário `root:root`.
 2. Nenhum outro usuário ou grupo pode ter permissão de escrita nesses diretórios (permissão máxima `755`).
 3. Para que o usuário `teste2` consiga enviar ou editar arquivos, crie uma subpasta interna com propriedade dele:
 
 ```bash
-sudo chown root:root /var/lib/containers/obatala
-sudo chmod 755 /var/lib/containers/obatala
-sudo mkdir -p /var/lib/containers/obatala/dados
-sudo chown teste2:teste2 /var/lib/containers/obatala/dados
+sudo chown root:root /srv/sftp/arquivos-demo
+sudo chmod 755 /srv/sftp/arquivos-demo
+sudo mkdir -p /srv/sftp/arquivos-demo/dados
+sudo chown teste2:teste2 /srv/sftp/arquivos-demo/dados
 ```
 
 ### O que mais pode ser feito neste perfil?
@@ -170,5 +170,5 @@ Os blocos `Match` **devem ficar sempre no final** do arquivo `/etc/ssh/sshd_conf
    ```
 
 4. **Testar os bloqueios na prática:**
-   - Para `teste2`: `ssh teste2@servidor` deve ser recusado (`This service allows sftp connections only`), enquanto `sftp teste2@servidor` deve conectar na raiz `/` correspondente a `/var/lib/containers/obatala`.
+   - Para `teste2`: `ssh teste2@servidor` deve ser recusado (`This service allows sftp connections only`), enquanto `sftp teste2@servidor` deve conectar na raiz `/` correspondente a `/srv/sftp/arquivos-demo`.
    - Para `teste`: `ssh teste@servidor` deve exibir `"Acesso restrito apenas para Jump Host"` e desconectar, enquanto `ssh -J teste@servidor usuario_destino@ip_interno` deve concluir o salto normalmente.
