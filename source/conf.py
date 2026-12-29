@@ -40,8 +40,8 @@ html_theme_options = {
     "use_issues_button": True
 }
 
-html_static_path = ['geral/imgs',
-                    'geral/imgs/firefox-sidebery',
+html_static_path = ['geral/assets',
+                    'geral/assets/firefox-sidebery',
                    ]
 
 myst_enable_extensions = [

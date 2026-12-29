@@ -1,32 +1,45 @@
 # 📓 Meu Workspace
 
-Bem-vindo ao meu caderno de notas centralizado.
-
+Bem-vindo ao caderno de documentação. Escolha uma categoria para encontrar guias por assunto.
 
 ```{toctree}
 :maxdepth: 2
-:caption: "🐳 Kubernetes"
+:caption: "🖥️ Sistemas operacionais"
 :hidden:
-geral/kubernetes/sumario-kubernetes
+Páginas <geral/sistemas/index>
 ```
 
 ```{toctree}
 :maxdepth: 2
-:caption: "🖥️ Virtualizadores"
+:caption: "🌐 Redes e acesso remoto"
 :hidden:
-geral/virtualizadores/sumario-virtualizadores
+Páginas <geral/redes-e-acesso-remoto/index>
 ```
 
 ```{toctree}
 :maxdepth: 2
-:caption: "🌐 Tools via Lan"
+:caption: "📦 Containers e orquestração"
 :hidden:
-geral/tools_via_lan/sumario-tools_via_lan
+Páginas <geral/containers-e-orquestracao/index>
 ```
 
 ```{toctree}
 :maxdepth: 2
-:caption: "⚙️ Configurações"
+:caption: "🖱️ Virtualização"
 :hidden:
-geral/configs/sumario-configs
+Páginas <geral/virtualizacao/index>
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: "⚙️ Automação e DevOps"
+:hidden:
+Páginas <geral/automacao-e-devops/index>
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: "🤖 Inteligência artificial"
+:hidden:
+Páginas <geral/inteligencia-artificial/index>
 ```
